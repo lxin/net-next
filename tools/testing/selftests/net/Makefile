@@ -91,6 +91,7 @@ TEST_PROGS := \
 	run_afpackettests \
 	run_netsocktests \
 	rxtimestamp.sh \
+	sctp_dtls.sh \
 	sctp_ifwdtsn.sh \
 	sctp_vrf.sh \
 	skf_net_off.sh \
@@ -166,6 +167,7 @@ TEST_GEN_FILES := \
 	reuseaddr_ports_exhausted \
 	reuseport_addr_any \
 	rxtimestamp \
+	sctp_dtls \
 	sctp_hello \
 	sctp_ifwdtsn \
 	skf_net_off \
