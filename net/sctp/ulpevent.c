@@ -970,6 +970,32 @@ struct sctp_ulpevent *sctp_ulpevent_make_stream_change_event(
 	return event;
 }
 
+struct sctp_ulpevent *sctp_ulpevent_make_dtls_new_epoch_event(
+	const struct sctp_association *asoc, __u64 epoch, gfp_t gfp)
+{
+	struct sctp_dtls_new_epoch_event *sdne;
+	struct sctp_ulpevent *event;
+	struct sk_buff *skb;
+
+	event = sctp_ulpevent_new(sizeof(struct sctp_dtls_new_epoch_event),
+				  MSG_NOTIFICATION, gfp);
+	if (!event)
+		return NULL;
+
+	skb = sctp_event2skb(event);
+	sdne = skb_put(skb, sizeof(struct sctp_dtls_new_epoch_event));
+
+	sdne->sdne_type = SCTP_DTLS_NEW_EPOCH_EVENT;
+	sdne->sdne_flags = 0;
+	sdne->sdne_length = sizeof(struct sctp_dtls_new_epoch_event);
+	sdne->sdne_unused = 0;
+	sdne->sdne_epoch = epoch;
+	sctp_ulpevent_set_owner(event, asoc);
+	sdne->sdne_assoc_id = sctp_assoc2id(asoc);
+
+	return event;
+}
+
 /* Return the notification type, assuming this is a notification
  * event.
  */

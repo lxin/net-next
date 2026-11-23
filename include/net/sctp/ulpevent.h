@@ -138,6 +138,9 @@ struct sctp_ulpevent *sctp_ulpevent_make_stream_change_event(
 	const struct sctp_association *asoc, __u16 flags,
 	__u32 strchange_instrms, __u32 strchange_outstrms, gfp_t gfp);
 
+struct sctp_ulpevent *sctp_ulpevent_make_dtls_new_epoch_event(
+	const struct sctp_association *asoc, __u64 epoch, gfp_t gfp);
+
 struct sctp_ulpevent *sctp_make_reassembled_event(
 	struct net *net, struct sk_buff_head *queue,
 	struct sk_buff *f_frag, struct sk_buff *l_frag);

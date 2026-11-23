@@ -620,6 +620,15 @@ struct sctp_stream_change_event {
 	__u16 strchange_outstrms;
 };
 
+struct sctp_dtls_new_epoch_event {
+	__u16 sdne_type;
+	__u16 sdne_flags;
+	__u32 sdne_length;
+	sctp_assoc_t sdne_assoc_id;
+	__u32 sdne_unused;
+	__u64 sdne_epoch;
+};
+
 /*
  * Described in Section 7.3
  *   Ancillary Data and Notification Interest Options
@@ -639,6 +648,7 @@ struct sctp_event_subscribe {
 	__u8 sctp_assoc_reset_event;
 	__u8 sctp_stream_change_event;
 	__u8 sctp_send_failure_event_event;
+	__u8 sctp_dtls_new_epoch_event;
 };
 
 /*
@@ -667,6 +677,7 @@ union sctp_notification {
 	struct sctp_assoc_reset_event sn_assocreset_event;
 	struct sctp_stream_change_event sn_strchange_event;
 	struct sctp_send_failed_event sn_send_failed_event;
+	struct sctp_dtls_new_epoch_event sn_dtls_new_epoch_event;
 };
 
 /* Section 5.3.1
@@ -704,7 +715,9 @@ enum sctp_sn_type {
 #define SCTP_STREAM_CHANGE_EVENT	SCTP_STREAM_CHANGE_EVENT
 	SCTP_SEND_FAILED_EVENT,
 #define SCTP_SEND_FAILED_EVENT		SCTP_SEND_FAILED_EVENT
-	SCTP_SN_TYPE_MAX	= SCTP_SEND_FAILED_EVENT,
+	SCTP_DTLS_NEW_EPOCH_EVENT,
+#define SCTP_DTLS_NEW_EPOCH_EVENT	SCTP_DTLS_NEW_EPOCH_EVENT
+	SCTP_SN_TYPE_MAX	= SCTP_DTLS_NEW_EPOCH_EVENT,
 #define SCTP_SN_TYPE_MAX		SCTP_SN_TYPE_MAX
 };
 

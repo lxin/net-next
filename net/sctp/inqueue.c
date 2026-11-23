@@ -92,6 +92,8 @@ static void __sctp_inq_push(struct sctp_inq *q, struct sctp_chunk *chunk,
 	}
 
 	if (ch->type == SCTP_CID_DTLS) {
+		__u64 old_epoch = asoc->dtls.recv_epoch;
+
 		err = sctp_dtls_decode_record(&asoc->dtls, chunk->skb,
 					      sctp_inq_push_dtls_cb,
 					      GFP_ATOMIC, resume);
@@ -101,6 +103,16 @@ static void __sctp_inq_push(struct sctp_inq *q, struct sctp_chunk *chunk,
 		}
 		if (err)
 			goto free;
+		if (asoc->dtls.recv_epoch > old_epoch &&
+		    sctp_ulpevent_type_enabled(asoc->subscribe,
+					       SCTP_DTLS_NEW_EPOCH_EVENT)) {
+			struct sctp_ulpevent *ev;
+
+			ev = sctp_ulpevent_make_dtls_new_epoch_event(
+				asoc, asoc->dtls.recv_epoch, GFP_ATOMIC);
+			if (ev)
+				asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
+		}
 		chunk->has_dtls = 1;
 		chunk->restart = sctp_test_R_bit(ch);
 		if (chunk->restart &&
