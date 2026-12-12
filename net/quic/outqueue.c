@@ -503,7 +503,7 @@ static u8 quic_level_prio(u8 level)
 	return level ?: QUIC_CRYPTO_MAX;
 }
 
-static u8 quic_frame_prio(u8 type)
+static u8 quic_frame_prio(u16 type)
 {
 	return !quic_frame_ping(type) * (1 + quic_frame_ack_eliciting(type));
 }
@@ -1293,7 +1293,7 @@ void quic_outq_update_path(struct sock *sk)
  * This function creates a new quic_frame with the given type and data, sets
  * the path for the frame, and appends it to the control frame queue.
  */
-int quic_outq_transmit_frame(struct sock *sk, u8 type, void *data, u8 path,
+int quic_outq_transmit_frame(struct sock *sk, u16 type, void *data, u8 path,
 			     bool cork, gfp_t gfp)
 {
 	struct quic_frame *frame;
